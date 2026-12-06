@@ -12,7 +12,7 @@ license = {text = "LicenseRef-Zyvor-Production-2.0"}
 authors = [{name = "Zyvor AI Labs"}]
 dependencies = [
   "fastapi==0.165.0",
-  "uvicorn==0.54.0",
+  "uvicorn==0.55.0",
   "PyYAML==6.0.4",
 ]
 
