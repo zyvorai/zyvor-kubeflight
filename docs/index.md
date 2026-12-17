@@ -2,7 +2,10 @@
 hero:
   eyebrow: PREFLIGHT SIMULATOR
   title: KubeFlight
-  lead: "A local-first, deterministic Kubernetes preflight engine that analyzes rendered manifests, simulates scheduler placement, evaluates security, RBAC, and network policy, estimates cost, and returns an evidence-backed safety decision — without an LLM."
+  lead: "Know what will break. Before you deploy. Simulate placement, check security, estimate cost and see the blast radius of a Kubernetes change in one preflight. Deterministic, local-first, and no LLM decides whether your deploy is safe."
+  actions:
+    - {label: "Get started", href: "DEPLOYMENT.md", variant: primary}
+    - {label: "View on GitHub", href: "https://github.com/zyvorai/zyvor-kubeflight", variant: secondary}
   swatches:
     - {label: "Zyvor Production Licence"}
     - {label: "v0.3.0"}
@@ -22,10 +25,10 @@ hero:
     - {icon: "🛡️", title: "Threat model", description: "Assets, defaults, and non-goals.", href: "THREAT_MODEL.md"}
 footnotes:
   - {marker: "1", text: "The five severities and what triggers each.", href: "RULES.md", href_label: "See Rules."}
-  - {marker: "2", text: "Text, JSON, HTML, Markdown/PR summary, and SARIF — from the README's v0.3.0 capabilities table.", href: "https://github.com/zyvorai/kubeflight#v030-capabilities", href_label: "See the README."}
+  - {marker: "2", text: "Text, JSON, HTML, Markdown/PR summary, and SARIF — from the README's v0.3.0 capabilities table.", href: "https://github.com/zyvorai/zyvor-zyvor-kubeflight#v030-capabilities", href_label: "See the README."}
   - {marker: "3", text: "KubeFlight is intentionally deterministic — it does not use an LLM to decide whether a deployment is safe.", href: "FAQ.md", href_label: "See FAQ."}
-  - {marker: "4", text: "Current version per the project changelog.", href: "https://github.com/zyvorai/kubeflight/blob/main/CHANGELOG.md", href_label: "See CHANGELOG."}
-  - {marker: "5", text: "Live-cluster mode grants read-only get/list for Nodes, Namespaces, Pods, ServiceAccounts, StorageClasses and RuntimeClasses only — never Secrets, logs, exec, or writes.", href: "https://github.com/zyvorai/kubeflight#opt-in-live-cluster-snapshot-mode", href_label: "See the README."}
+  - {marker: "4", text: "Current version per the project changelog.", href: "https://github.com/zyvorai/zyvor-kubeflight/blob/main/CHANGELOG.md", href_label: "See CHANGELOG."}
+  - {marker: "5", text: "Live-cluster mode grants read-only get/list for Nodes, Namespaces, Pods, ServiceAccounts, StorageClasses and RuntimeClasses only — never Secrets, logs, exec, or writes.", href: "https://github.com/zyvorai/zyvor-kubeflight#opt-in-live-cluster-snapshot-mode", href_label: "See the README."}
 ---
 
 KubeFlight is a source-available (Zyvor Production Licence v2.0), local-first Kubernetes deployment simulator
@@ -43,7 +46,30 @@ deployment is safe.
 
 For the full picture — quick start, Docker/Kubernetes/Helm deployment,
 GitHub Action usage, RBAC contracts, and the cost model — see the
-[README on GitHub](https://github.com/zyvorai/kubeflight).
+[README on GitHub](https://github.com/zyvorai/zyvor-kubeflight).
+
+## Take off in one command
+
+```bash
+./scripts/install.sh --print-token
+```
+
+KubeFlight goes onto your cluster, a sign-in token is generated, and the console is published through the [Setura](https://github.com/zyvorai/zyvor-setura-gateway) Gateway API controller when the cluster has one. The installer prints the address. Read the token any time with:
+
+```bash
+kubectl -n kubeflight get secret kubeflight-auth -o jsonpath='{.data.token}' | base64 -d; echo
+```
+
+See [Deployment](DEPLOYMENT.md) for the flags, the token, and the Gateway.
+
+## See the whole flight
+
+Dark by default, light when you ask, and it never calls out to anyone.
+
+![The KubeFlight console: safety score 80, review required, findings with fixes](ux/console-dark.jpg#only-dark){ .shot }
+![The KubeFlight console: safety score 80, review required, findings with fixes](ux/console-light.jpg#only-light){ .shot }
+
+A 0-100 score and a verdict, every finding with its evidence and its fix, a Helm values mode, your own cluster snapshot for placement, JSON, SARIF and Markdown export, and a fail-on gate that shows whether your pipeline would stop.
 
 ## Take a closer look
 

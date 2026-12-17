@@ -24,7 +24,7 @@ Values: `auth.enabled` (default `true`), `auth.existingSecret` and `auth.secretK
 
 ## Gateway API
 
-`gateway.enabled` is `auto` by default: the chart renders a Gateway and a single HTTPRoute only when a GatewayClass exists (`gateway.className`, default `setura`). Set `gateway.hostnames` to match a host name; otherwise the route answers on the gateway address. `--no-gateway` in the installer, or `gateway.enabled=false`, skips it. Gateway listeners are plain HTTP unless you add TLS to the Gateway yourself.
+`gateway.enabled` is `auto` by default: the chart renders a Gateway and a single HTTPRoute only when a GatewayClass exists (`gateway.className`, default `setura`). Set `gateway.hostnames` to match a host name; otherwise the route answers on the gateway address. `--no-gateway` in the installer, or `gateway.enabled=false`, skips it. The Gateway listens on plain HTTP by default; set `gateway.tls.enabled=true` and `gateway.tls.secretName` to add an HTTPS listener.
 
 ## Recommended default
 
