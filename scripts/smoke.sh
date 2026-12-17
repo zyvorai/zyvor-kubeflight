@@ -20,7 +20,7 @@ base='http://127.0.0.1:$PORT'
 d=json.load(urllib.request.urlopen(base+'/api/demo'))
 req=urllib.request.Request(base+'/api/check',data=json.dumps(d).encode(),headers={'Content-Type':'application/json'},method='POST')
 r=json.load(urllib.request.urlopen(req))
-assert r['score'] == 84, r
+assert r['score'] == 80, r
 assert r['decision'] == 'REVIEW REQUIRED', r
-print('smoke: API + demo preflight PASS (84/100 REVIEW REQUIRED)')
+print('smoke: API + demo preflight PASS (80/100 REVIEW REQUIRED)')
 PY

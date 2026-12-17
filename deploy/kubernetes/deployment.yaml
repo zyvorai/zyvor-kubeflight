@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: kubeflight
   namespace: kubeflight
-  labels: {app.kubernetes.io/name: kubeflight, app.kubernetes.io/version: "0.2.0"}
+  labels: {app.kubernetes.io/name: kubeflight, app.kubernetes.io/version: "0.3.0"}
 spec:
   replicas: 2
   selector: {matchLabels: {app.kubernetes.io/name: kubeflight}}
@@ -19,7 +19,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
       - name: kubeflight
-        image: ghcr.io/zyvorai/zyvor-kubeflight:v0.2.0
+        image: ghcr.io/zyvorai/zyvor-kubeflight:v0.3.0
         imagePullPolicy: IfNotPresent
         args: ["serve","--host","0.0.0.0","--port","8080"]
         ports: [{name: http, containerPort: 8080, protocol: TCP}]
