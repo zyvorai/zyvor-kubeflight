@@ -32,7 +32,17 @@ jobs:
     - run: pip install . pyinstaller
     # One distinct file name per platform: the release job merges every artifact into one folder, so
     # identical names (kubeflight on Linux and macOS) overwrite each other.
-    - run: pyinstaller --onefile --name "${{ matrix.asset }}" kubeflight/__main__.py
+    - run: pyinstaller --onefile --collect-data kubeflight --collect-submodules kubeflight --collect-submodules uvicorn --name "${{ matrix.asset }}" packaging/kubeflight_entry.py
+    - name: Smoke-test the frozen binary
+      shell: bash
+      run: |
+        ./dist/${{ matrix.asset }} --version | grep -q kubeflight
+        ./dist/${{ matrix.asset }} serve --host 127.0.0.1 --port 18999 >kf-binary.log 2>&1 &
+        pid=$!
+        sleep 8
+        curl -fsS http://127.0.0.1:18999/api/healthz | grep -q '"status":"ok"'
+        curl -fsS http://127.0.0.1:18999/ | grep -qi '<!doctype html'
+        kill $pid
     - uses: actions/upload-artifact@v7
       with: {name: "binary-${{ matrix.os }}", path: "dist/${{ matrix.asset }}"}
   image:

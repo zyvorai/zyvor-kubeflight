@@ -59,3 +59,20 @@ jobs:
         kubectl -n kubeflight port-forward svc/kubeflight 18080:80 >/tmp/pf.log 2>&1 &
         sleep 3
         curl -fsS http://127.0.0.1:18080/api/healthz | grep -q '"status":"ok"'
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with: {python-version: "3.13"}
+    - run: pip install . pyinstaller
+    - run: pyinstaller --onefile --collect-data kubeflight --collect-submodules kubeflight --collect-submodules uvicorn --name kubeflight-linux-x86_64 packaging/kubeflight_entry.py
+    - name: Smoke-test the frozen binary
+      run: |
+        ./dist/kubeflight-linux-x86_64 --version | grep -q kubeflight
+        ./dist/kubeflight-linux-x86_64 serve --host 127.0.0.1 --port 18999 >kf-binary.log 2>&1 &
+        pid=$!
+        sleep 8
+        curl -fsS http://127.0.0.1:18999/api/healthz | grep -q '"status":"ok"'
+        curl -fsS http://127.0.0.1:18999/ | grep -qi '<!doctype html'
+        kill $pid
