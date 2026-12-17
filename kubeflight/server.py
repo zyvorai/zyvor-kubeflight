@@ -5,7 +5,7 @@ import asyncio,hmac,json,os,time
 from collections import defaultdict,deque
 from pathlib import Path
 from typing import Any
-from fastapi import FastAPI,HTTPException,Request
+from fastapi import FastAPI,HTTPException,Request,Response
 from fastapi.responses import HTMLResponse,JSONResponse
 from pydantic import BaseModel,Field
 from . import __version__
@@ -96,6 +96,12 @@ def _with_diff(out,baseline_report):
 def home():return (WEB/"index.html").read_text(encoding="utf-8")
 @app.get("/api/healthz")
 def healthz():return {"status":"ok","version":__version__}
+@app.get("/api/auth/status")
+def auth_status():return {"auth_required":bool(os.getenv("KUBEFLIGHT_API_TOKEN",""))}
+@app.post("/api/auth/check",status_code=204)
+def auth_check(request:Request):
+    if not _auth_ok(request):raise HTTPException(401,"invalid bearer token")
+    return Response(status_code=204)
 @app.get("/api/readyz")
 def readyz():return {"status":"ready"}
 @app.get("/api/demo")
