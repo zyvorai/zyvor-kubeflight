@@ -12,7 +12,7 @@ Deterministic. Local-first. No LLM decides whether your deploy is safe.
 [Get started](#take-off-in-one-command) &nbsp;&nbsp;·&nbsp;&nbsp; [Documentation](https://zyvorai.github.io/zyvor-kubeflight/) &nbsp;&nbsp;·&nbsp;&nbsp; [Book a demo](https://zyvor.dev/schedule?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_hero)
 
 [![CI](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.3.0-informational)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.1-informational)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![License: Zyvor Production](https://img.shields.io/badge/license-Zyvor%20Production%20Licence%20v2.0-blue.svg)](LICENSE)
 
@@ -74,7 +74,7 @@ A console that is dark by default, light when you ask, and never calls out to an
 
 ## What's new
 
-Version 0.3.0 ([CHANGELOG.md](CHANGELOG.md)): a redesigned console and a one-command install.
+Version 0.3.1 ([CHANGELOG.md](CHANGELOG.md)): a redesigned console and a one-command install.
 
 - **Redesigned console**: dark by default (light toggle), its own logo, no external assets, a token login screen that shows how to read the token, a results dashboard (score ring, severity bar, filters), Rules and Profiles pages, run history with compare, and JSON / SARIF / Markdown / print export.
 - **More in the console**: a **Helm values** mode, upload of **your own cluster snapshot** for placement simulation, **Advanced** options (custom rules, allowed registries, field check), a **fail-on gate** verdict like the CI gate, and Ctrl/Cmd+Enter to run.
