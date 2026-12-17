@@ -18,16 +18,23 @@ jobs:
     - uses: actions/upload-artifact@v7
       with: {name: python-dist, path: dist/*}
   standalone:
-    strategy: {matrix: {os: [ubuntu-latest, macos-latest, windows-latest]}}
+    strategy:
+      matrix:
+        include:
+        - {os: ubuntu-latest, asset: kubeflight-linux-x86_64}
+        - {os: macos-latest, asset: kubeflight-macos-arm64}
+        - {os: windows-latest, asset: kubeflight-windows-x86_64.exe}
     runs-on: "${{ matrix.os }}"
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-python@v7
       with: {python-version: "3.13"}
     - run: pip install . pyinstaller
-    - run: pyinstaller --onefile --name kubeflight kubeflight/__main__.py
+    # One distinct file name per platform: the release job merges every artifact into one folder, so
+    # identical names (kubeflight on Linux and macOS) overwrite each other.
+    - run: pyinstaller --onefile --name "${{ matrix.asset }}" kubeflight/__main__.py
     - uses: actions/upload-artifact@v7
-      with: {name: "binary-${{ matrix.os }}", path: dist/kubeflight*}
+      with: {name: "binary-${{ matrix.os }}", path: "dist/${{ matrix.asset }}"}
   image:
     runs-on: ubuntu-latest
     steps:
@@ -57,7 +64,9 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: actions/download-artifact@v8
-      with: {path: release-assets, merge-multiple: true}
+      # Only the files meant for the release: not the docker build record or the duplicate SBOM that
+      # build-push-action and sbom-action upload as artifacts of their own.
+      with: {path: release-assets, merge-multiple: true, pattern: "{binary-*,python-dist,image-sbom}"}
     - run: tar -czf kubeflight-${{ github.ref_name }}-chart.tgz -C charts kubeflight
     - run: sha256sum release-assets/* kubeflight-${{ github.ref_name }}-chart.tgz > SHA256SUMS 2>/dev/null || true
     - uses: softprops/action-gh-release@v3
