@@ -22,7 +22,7 @@ hero:
     - {icon: "🛡️", title: "Threat model", description: "Assets, defaults, and non-goals.", href: "THREAT_MODEL.md"}
 footnotes:
   - {marker: "1", text: "The five severities and what triggers each.", href: "RULES.md", href_label: "See Rules."}
-  - {marker: "2", text: "Text, JSON, HTML, Markdown/PR summary, and SARIF — from the README's v0.2.0 capabilities table.", href: "https://github.com/zyvorai/kubeflight#v020-capabilities", href_label: "See the README."}
+  - {marker: "2", text: "Text, JSON, HTML, Markdown/PR summary, and SARIF — from the README's v0.3.0 capabilities table.", href: "https://github.com/zyvorai/kubeflight#v030-capabilities", href_label: "See the README."}
   - {marker: "3", text: "KubeFlight is intentionally deterministic — it does not use an LLM to decide whether a deployment is safe.", href: "FAQ.md", href_label: "See FAQ."}
   - {marker: "4", text: "Current version per the project changelog.", href: "https://github.com/zyvorai/kubeflight/blob/main/CHANGELOG.md", href_label: "See CHANGELOG."}
   - {marker: "5", text: "Live-cluster mode grants read-only get/list for Nodes, Namespaces, Pods, ServiceAccounts, StorageClasses and RuntimeClasses only — never Secrets, logs, exec, or writes.", href: "https://github.com/zyvorai/kubeflight#opt-in-live-cluster-snapshot-mode", href_label: "See the README."}
