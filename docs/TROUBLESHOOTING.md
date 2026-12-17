@@ -49,6 +49,14 @@ RBAC evaluation works from annotations you provide — see the README's
 means the contract doesn't match what the manifest actually grants/
 requires, which is the check doing its job.
 
+## The console asks for a token
+
+A token is required when `KUBEFLIGHT_API_TOKEN` is set, which the Helm chart does by default. On Kubernetes read it with `kubectl -n kubeflight get secret kubeflight-auth -o jsonpath='{.data.token}' | base64 -d` (change `-n` and the Secret name for another namespace or release name). Running it yourself, use the value of `KUBEFLIGHT_API_TOKEN`. A wrong token keeps you on the sign-in screen with an error; a token that stops working after an upgrade usually means the Secret was replaced, so read it again. See [Deployment](DEPLOYMENT.md).
+
+## The install printed a port-forward, not a URL
+
+The installer uses a Gateway only when the cluster has a `setura` GatewayClass. Run it again with `--install-setura` to install the controller, or use the port-forward it printed.
+
 ## Nothing here matches
 
 Check [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) and

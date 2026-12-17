@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml)
 [![License: Zyvor Production](https://img.shields.io/badge/license-Zyvor%20Production%20Licence%20v2.0-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.0-informational)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-informational)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![Docs](https://img.shields.io/badge/Docs-zyvorai.github.io%2Fzyvor--kubeflight-0071e3)](https://zyvorai.github.io/zyvor-kubeflight/)
 
@@ -28,7 +28,13 @@
 
 ## What's new
 
-Version 0.2.0 ([CHANGELOG.md](CHANGELOG.md)):
+Version 0.3.0 ([CHANGELOG.md](CHANGELOG.md)): a redesigned console and a one-command install.
+
+- **Redesigned console**: dark by default (light toggle), its own logo, no external assets, a token login screen that shows how to read the token, a results dashboard (score ring, severity bar, filters), Rules and Profiles pages, run history with compare, and JSON / SARIF / Markdown / print export.
+- **More in the console**: a **Helm values** mode, upload of **your own cluster snapshot** for placement simulation, **Advanced** options (custom rules, allowed registries, field check), a **fail-on gate** verdict like the CI gate, and Ctrl/Cmd+Enter to run.
+- **One-command install**: [`scripts/install.sh`](scripts/install.sh) installs the chart, generates the sign-in token, uses the **Setura** Gateway API controller when the cluster has one, and prints the URL. **Breaking for Helm installs:** a token is now required by default (`auth.enabled=false` restores the old behaviour).
+
+Engine features from 0.2.0 that this builds on:
 
 | | |
 |---|---|
@@ -73,9 +79,9 @@ A valid manifest can still fail in production because of node capacity, existing
 
 ## See it live
 
-![KubeFlight dashboard: paste a manifest, get a safety score of 84 with review required, findings, scheduling, change impact and economics](docs/dashboard.png)
+![KubeFlight dashboard: paste a manifest, get a safety score with review required, findings, scheduling, change impact and economics](docs/dashboard.png)
 
-*The embedded dashboard (`kubeflight serve`): the demo preflight scores 84/100, review required, with every finding explained.* A sample rendered report: [docs/demo-report.html](docs/demo-report.html).
+*The embedded dashboard (`kubeflight serve`): the demo preflight scores 80/100, review required, with every finding explained. This screenshot predates the 0.3.0 redesign.* A sample rendered report: [docs/demo-report.html](docs/demo-report.html).
 
 ---
 
@@ -145,6 +151,16 @@ kubeflight diff-report old.json new.json
 ```bash
 kubeflight serve --host 0.0.0.0 --port 8080   # http://localhost:8080, API docs at /api/docs
 ```
+
+With `KUBEFLIGHT_API_TOKEN` set, the console opens on a sign-in screen and sends the token as a bearer header; it is kept in that browser tab only. Installed on Kubernetes with `scripts/install.sh` or Helm, read the generated token with:
+
+```bash
+kubectl -n kubeflight get secret kubeflight-auth -o jsonpath='{.data.token}' | base64 -d; echo
+```
+
+The login screen shows the same command. Using another namespace or release name? Change `-n` and the secret name (`<release>-auth`). Without a token set the console is open, so keep such an instance on localhost or behind your own authentication.
+
+In the console: **Manifests** or **Helm values** mode; an optional baseline; your own cluster **snapshot** (JSON) to simulate placement; **Advanced** for custom rules (`KF-CUS-xxx`), allowed registries and the offline field check; a **fail-on** setting that shows whether the gate would fail; **Copy Markdown** for a PR; and Ctrl/Cmd+Enter to run. The live-cluster switch appears only when the operator enabled `KUBEFLIGHT_LIVE_CLUSTER`.
 
 The browser sends manifests only to the KubeFlight instance you opened — no external SaaS or AI call. Do not send Secrets to an untrusted/shared deployment.
 
@@ -217,7 +233,7 @@ kubeflight/
 | Rendered documentation site | <https://zyvorai.github.io/zyvor-kubeflight/> |
 
 
-## v0.2.0 capabilities
+## v0.3.0 capabilities
 
 | Area | Checks |
 | --- | --- |
@@ -232,7 +248,7 @@ kubeflight/
 | Change impact | baseline/proposed resource diff, dependency graphs, deletion-aware reverse blast radius |
 | Cost | provider-neutral request/storage estimate and baseline delta |
 | Reports | text, JSON, HTML, Markdown/PR summary, SARIF |
-| API/UI | FastAPI REST API, OpenAPI docs, embedded dashboard, request-size/concurrency/rate guards, optional bearer auth |
+| API/UI | FastAPI REST API, OpenAPI docs, embedded dark-default console (token login, Helm values mode, snapshot upload, history and compare, JSON/SARIF/Markdown export), request-size/concurrency/rate guards, bearer auth (generated token on Helm installs) |
 | Kubernetes | hardened raw manifests, Kustomize, Helm, opt-in live-cluster RBAC, restricted Pod Security namespace |
 | GitHub | composite Action, SARIF upload, Helm/Kustomize checks, container build, kind E2E, multi-arch release |
 
@@ -248,7 +264,7 @@ Build/test commands and PR expectations are in [`CONTRIBUTING.md`](CONTRIBUTING.
 
 ## Maturity
 
-**Maturity, stated honestly**: current version is 0.2.0 ([`CHANGELOG.md`](CHANGELOG.md)). KubeFlight is a **preflight simulator**, not a byte-for-byte implementation of kube-scheduler plugins, admission webhooks, CNI dataplanes, or production traffic. Unknown facts are reported conservatively rather than invented. For an authoritative check beyond simulation, it explicitly defers to `kubectl apply --dry-run=server` as an opt-in feature requiring a real cluster.
+**Maturity, stated honestly**: current version is 0.3.0 ([`CHANGELOG.md`](CHANGELOG.md)). KubeFlight is a **preflight simulator**, not a byte-for-byte implementation of kube-scheduler plugins, admission webhooks, CNI dataplanes, or production traffic. Unknown facts are reported conservatively rather than invented. For an authoritative check beyond simulation, it explicitly defers to `kubectl apply --dry-run=server` as an opt-in feature requiring a real cluster.
 
 Release validation ([`TEST_RESULTS.md`](TEST_RESULTS.md)): 35/35 unit/API/CLI/regression tests pass, a demo preflight scores 84/100 (review required — the demo manifest is intentionally imperfect), and KubeFlight's own Kubernetes deployment self-analyzes at 100/100 with zero high/critical findings.
 

@@ -27,7 +27,7 @@ documented asset/trust model.
 
 ## Production readiness
 
-**Is this production-ready?** Current version is 0.2.0. The README's own
+**Is this production-ready?** Current version is 0.3.0. The README's own
 caveat: "KubeFlight is a **preflight simulator**, not a byte-for-byte
 implementation of kube-scheduler plugins, admission webhooks, CNI
 dataplanes, or production traffic. Unknown facts are reported
@@ -43,7 +43,7 @@ depend on probabilistic model output (`CONTRIBUTING.md`).
 
 ## What it checks
 
-**What does it actually evaluate?** Per the README's "v0.2.0
+**What does it actually evaluate?** Per the README's "v0.3.0
 capabilities" table: manifest parsing/rendering (Helm/Kustomize
 auto-render), schema/removed-API detection, Restricted Pod Security
 checks, scheduling/placement simulation (offline snapshot or live

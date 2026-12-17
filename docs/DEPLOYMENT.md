@@ -4,6 +4,28 @@ hero:
   title: Deployment
 ---
 
+## One command
+
+```bash
+./scripts/install.sh --print-token        # add --install-setura on a cluster with no Gateway API controller
+```
+
+It installs the chart into the `kubeflight` namespace, generates a sign-in token, uses the **Setura** Gateway API controller when the cluster has a `setura` GatewayClass (it publishes the console through a Gateway and an HTTPRoute) and falls back to a port-forward otherwise, then prints `KubeFlight is ready: http://<address>`. Flags: `--namespace`, `--hostname`, `--image`, `--pull-policy`, `--install-setura`, `--no-gateway`, `--print-token`.
+
+## Sign-in token
+
+The chart creates a Secret named `<release>-auth` (`kubeflight-auth` for the default release) with a generated 40-character `token`. It is kept across `helm upgrade` and `helm uninstall` (`helm.sh/resource-policy: keep`). Read it with:
+
+```bash
+kubectl -n kubeflight get secret kubeflight-auth -o jsonpath='{.data.token}' | base64 -d; echo
+```
+
+Values: `auth.enabled` (default `true`), `auth.existingSecret` and `auth.secretKey` to bring your own Secret. Set `auth.enabled=false` for the old open behaviour only when something in front of KubeFlight authenticates callers. To rotate the token, delete the Secret, run `helm upgrade` (it generates a new one) and restart the Deployment so the pods read it.
+
+## Gateway API
+
+`gateway.enabled` is `auto` by default: the chart renders a Gateway and a single HTTPRoute only when a GatewayClass exists (`gateway.className`, default `setura`). Set `gateway.hostnames` to match a host name; otherwise the route answers on the gateway address. `--no-gateway` in the installer, or `gateway.enabled=false`, skips it. Gateway listeners are plain HTTP unless you add TLS to the Gateway yourself.
+
 ## Recommended default
 
 Use `deploy/kubernetes` or the default Helm values. This mode does not mount a Kubernetes API token and creates no ClusterRole.
