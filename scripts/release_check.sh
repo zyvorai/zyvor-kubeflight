@@ -14,6 +14,6 @@ for p in [Path('action.yml'),Path('charts/kubeflight/Chart.yaml'),Path('charts/k
     with p.open() as f: yaml.safe_load(f)
     print('yaml:',p,'PASS')
 PY
-echo '[6/7] wheel build'; rm -rf build dist *.egg-info; python -m pip wheel . --no-deps --no-build-isolation -w dist >/tmp/kubeflight-wheel.log; ls -lh dist/kubeflight-0.2.0-py3-none-any.whl
-echo '[7/7] installed package smoke'; tmp="$(mktemp -d)"; python -m pip install --no-deps --target "$tmp/site" dist/kubeflight-0.2.0-py3-none-any.whl >/dev/null; printf 'apiVersion: v1\nkind: ConfigMap\nmetadata: {name: wheel-smoke}\n' > "$tmp/x.yaml"; PYTHONPATH="$tmp/site" python -m kubeflight.cli check "$tmp/x.yaml" --format json --fail-on never > "$tmp/out.json"; python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["resources"]==1' "$tmp/out.json"; rm -rf "$tmp"
+echo '[6/7] wheel build'; rm -rf build dist *.egg-info; python -m pip wheel . --no-deps --no-build-isolation -w dist >/tmp/kubeflight-wheel.log; ls -lh dist/kubeflight-0.3.0-py3-none-any.whl
+echo '[7/7] installed package smoke'; tmp="$(mktemp -d)"; python -m pip install --no-deps --target "$tmp/site" dist/kubeflight-0.3.0-py3-none-any.whl >/dev/null; printf 'apiVersion: v1\nkind: ConfigMap\nmetadata: {name: wheel-smoke}\n' > "$tmp/x.yaml"; PYTHONPATH="$tmp/site" python -m kubeflight.cli check "$tmp/x.yaml" --format json --fail-on never > "$tmp/out.json"; python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["resources"]==1' "$tmp/out.json"; rm -rf "$tmp"
 echo 'release checks: PASS'

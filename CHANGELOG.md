@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-17
 
 ### Added (redesigned console, one-command install)
 - New dark-default console with its own logo (served at `/favicon.svg`), an animated hero, a token login screen, a results dashboard (score ring, severity bar and filters), Rules and Profiles pages, run history with compare, and JSON, SARIF and print/PDF export. No external assets; light theme toggle.
@@ -11,6 +11,14 @@
 
 ### Changed
 - **Breaking for Helm installs:** the chart now requires the generated token by default. Set `auth.enabled=false` to keep the old open, port-forwarded behaviour. `gateway.enabled` default is `auto` (was `false`); the HTTPRoute is now one route named after the release, and `ingress.hosts` no longer feed it.
+
+### Fixed (CI)
+- SARIF results always carry a physical location, falling back to line 1 of the first known manifest, because GitHub Code Scanning rejected findings without one. The console's SARIF export does the same.
+- Field findings no longer `repr()` a deeply nested value (a `RecursionError` on Python 3.11).
+- `kind-e2e` loads the image into the cluster the job actually created.
+- `scripts/smoke.sh` expected the demo to score 84; it has scored 80 since 0.2.0.
+- `scripts/smoke.sh` expected the demo to score 84; it has scored 80 since 0.2.0.
+- `scripts/smoke.sh` expected the demo to score 84; it has scored 80 since 0.2.0.
 
 ### Added (supply chain, profiles, CI, values)
 - Image hygiene without a registry: `KF-IMG-001` (no digest), `KF-IMG-002` (moving tag), `KF-IMG-003` (registry outside the allow-list), `KF-IMG-004` (malformed reference). `--image-policy FILE` / `--allow-registry` (and `image_policy`, `allow_registries` in the API).
