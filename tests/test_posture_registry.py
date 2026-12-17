@@ -219,7 +219,9 @@ def test_sarif_rules_and_locations(tmp_path, monkeypatch):
     assert loc["artifactLocation"]["uri"] == "app.yaml" and loc["region"]["startLine"] == 7
     assert run0["tool"]["driver"]["rules"][res["ruleIndex"]]["id"] == "KF-SEC-030"
     ns = next(r for r in run0["results"] if r["ruleId"] == "KF-NET-010")
-    assert "physicalLocation" not in ns["locations"][0] and ns["locations"][0]["logicalLocations"]
+    # No source line for a namespace-level finding: Code Scanning still needs a physical location, so it falls back to line 1 of a known file.
+    assert ns["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] == "app.yaml" and ns["locations"][0]["physicalLocation"]["region"]["startLine"] == 1
+    assert ns["locations"][0]["logicalLocations"]
 
 def test_parser_locations_list_and_baseline_equality():
     objs = parse_text("apiVersion: v1\nkind: List\nitems:\n- {apiVersion: v1, kind: ConfigMap, metadata: {name: a}}\n- {apiVersion: v1, kind: ConfigMap, metadata: {name: b}}\n", "f.yaml")

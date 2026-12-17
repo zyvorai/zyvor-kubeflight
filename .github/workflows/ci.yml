@@ -45,6 +45,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: helm/kind-action@v1
+      with: {cluster_name: kind}
     - run: docker build -t kubeflight:e2e .
     - run: kind load docker-image kubeflight:e2e
     - run: |

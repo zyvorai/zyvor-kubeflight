@@ -61,6 +61,7 @@ def sarif_report(a:Assessment,states:list[str]|None=None)->str:
    rules[f['id']]=rule
   loc={"logicalLocations":[{"fullyQualifiedName":f['resource'],"kind":"resource"}]}
   where=a.locations.get(f['resource'])
+  if not where:where=(next(iter(a.locations.values()))[0] if a.locations else "kubernetes-manifests.yaml",1)  # no source line (cost, blast radius...): Code Scanning still needs a physical location
   if where:loc["physicalLocation"]={"artifactLocation":{"uri":_sarif_uri(where[0])},"region":{"startLine":max(1,int(where[1]))}}
   results.append({"ruleId":f['id'],"ruleIndex":list(rules).index(f['id']),"level":level.get(f['severity'],'warning'),
                   "message":{"text":f"{f['resource']}: {f['title']}. {f['evidence']}"},"locations":[loc],
