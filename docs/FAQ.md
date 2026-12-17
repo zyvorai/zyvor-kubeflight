@@ -9,7 +9,7 @@ decided to adopt it.
 
 ## Licensing & cost
 
-**Is it really free?** No. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0. See the README's [License](https://github.com/zyvorai/kubeflight#license)
+**Is it really free?** No. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0. See the README's [License](https://github.com/zyvorai/zyvor-kubeflight#license)
 section.
 
 **What does "Enterprise" mean here?** Production support, SLAs, and
@@ -21,7 +21,7 @@ sales@zyvor.dev. Nothing in this repository requires it.
 **What if I find a bug?** Open a GitHub issue.
 
 **What if I find a security vulnerability?** Do not open a public issue —
-see [`SECURITY.md`](https://github.com/zyvorai/kubeflight/blob/main/SECURITY.md) for private reporting to the Zyvor
+see [`SECURITY.md`](https://github.com/zyvorai/zyvor-kubeflight/blob/main/SECURITY.md) for private reporting to the Zyvor
 security contact, and [`docs/THREAT_MODEL.md`](THREAT_MODEL.md) for the
 documented asset/trust model.
 
@@ -56,7 +56,7 @@ SARIF). See [`docs/RULES.md`](RULES.md) for the five severities
 **Does it need a live cluster?** No — the default mode is fully offline
 against a JSON cluster snapshot. Live, read-only cluster reads are opt-in
 (see [`docs/DEPLOYMENT.md`](DEPLOYMENT.md)) and, per
-[`SECURITY.md`](https://github.com/zyvorai/kubeflight/blob/main/SECURITY.md), "KubeFlight's bundled service
+[`SECURITY.md`](https://github.com/zyvorai/zyvor-kubeflight/blob/main/SECURITY.md), "KubeFlight's bundled service
 account never requires Secret read access."
 
 ## Integration

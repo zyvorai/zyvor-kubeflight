@@ -4,8 +4,8 @@ description: Deterministic Kubernetes deployment preflight intelligence
 type: application
 version: 0.3.0
 appVersion: "0.3.0"
-home: https://github.com/zyvorai/kubeflight
-sources: [https://github.com/zyvorai/kubeflight]
+home: https://github.com/zyvorai/zyvor-kubeflight
+sources: [https://github.com/zyvorai/zyvor-kubeflight]
 maintainers:
 - name: Zyvor AI Labs
   url: https://zyvor.dev

@@ -5,7 +5,7 @@ hero:
 ---
 
 Real issues, with the actual fix. If your symptom isn't here,
-[open an issue](https://github.com/zyvorai/kubeflight/issues).
+[open an issue](https://github.com/zyvorai/zyvor-kubeflight/issues).
 
 ## A manifest that "looks fine" gets flagged critical/high
 
@@ -61,5 +61,5 @@ The installer uses a Gateway only when the cluster has a `setura` GatewayClass. 
 
 Check [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) and
 [`docs/THREAT_MODEL.md`](THREAT_MODEL.md) for the full design picture,
-then [open an issue](https://github.com/zyvorai/kubeflight/issues) with
+then [open an issue](https://github.com/zyvorai/zyvor-kubeflight/issues) with
 your manifest (redact secrets) and the generated report.

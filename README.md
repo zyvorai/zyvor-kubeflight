@@ -1,28 +1,74 @@
 <div align="center">
 
+<img src="docs/social/kubeflight-mark.svg" width="88" alt="KubeFlight">
+
 # KubeFlight
 
+## Know what will break.<br>Before you deploy.
+
+**Simulate placement, check security, estimate cost and see the blast radius of a Kubernetes change, in one preflight.**<br>
+Deterministic. Local-first. No LLM decides whether your deploy is safe.
+
+[Get started](#take-off-in-one-command) &nbsp;&nbsp;·&nbsp;&nbsp; [Documentation](https://zyvorai.github.io/zyvor-kubeflight/) &nbsp;&nbsp;·&nbsp;&nbsp; [Book a demo](https://zyvor.dev/schedule?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_hero)
+
 [![CI](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml)
-[![License: Zyvor Production](https://img.shields.io/badge/license-Zyvor%20Production%20Licence%20v2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.3.0-informational)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Docs](https://img.shields.io/badge/Docs-zyvorai.github.io%2Fzyvor--kubeflight-0071e3)](https://zyvorai.github.io/zyvor-kubeflight/)
+[![License: Zyvor Production](https://img.shields.io/badge/license-Zyvor%20Production%20Licence%20v2.0-blue.svg)](LICENSE)
 
-[![Book a demo](https://img.shields.io/badge/Book_a_demo-0071e3?style=for-the-badge)](https://zyvor.dev/schedule?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_hero)
-[![30-day PoC](https://img.shields.io/badge/30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_hero)
-[![Quickstart](https://img.shields.io/badge/Quickstart_with_pip-30d158?style=for-the-badge)](#quickstart)
+<br>
 
-![KubeFlight — Kubernetes preflight simulator](docs/social/kubeflight-hero-dark.jpg)
-
-### Know what may break before you deploy.
-
-**A deterministic Kubernetes preflight that simulates the deploy, not just the YAML.** It renders your manifests, places every replica against a cluster snapshot, evaluates security, RBAC and NetworkPolicy, diffs change impact, estimates cost and returns an evidence-backed safety decision, all locally.
-
-**Placement simulation** · **RBAC + NetworkPolicy** · **Blast radius and cost delta** · **SARIF for GitHub** · **0 LLM decisions**
+![KubeFlight: Know what will break. Before you deploy.](docs/social/kubeflight-hero-dark.jpg)
 
 </div>
 
-> KubeFlight is intentionally deterministic. It does not use an LLM to decide whether a deployment is safe.
+<br>
+
+---
+
+<div align="center">
+
+## Take off in one command.
+
+</div>
+
+```bash
+./scripts/install.sh --print-token
+```
+
+That is the whole install. It puts KubeFlight on your cluster, **generates the sign-in token**, publishes the console through the **Setura** Gateway API controller when your cluster has one, and prints the address. Open it, paste the token, run the demo.
+
+```bash
+kubectl -n kubeflight get secret kubeflight-auth -o jsonpath='{.data.token}' | base64 -d; echo
+```
+
+Not on Kubernetes? `pip install .` and `kubeflight serve`, or `kubeflight plan` in CI. More in [Quickstart](#quickstart).
+
+<br>
+
+---
+
+<div align="center">
+
+## See the whole flight.
+
+A console that is dark by default, light when you ask, and never calls out to anyone.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/ux/console-light.jpg">
+  <img src="docs/ux/console-dark.jpg" alt="The KubeFlight console: safety score 80, review required, findings with fixes, scheduling and cost" width="900">
+</picture>
+
+</div>
+
+| | |
+|---|---|
+| **A verdict you can act on** | A 0-100 score, `SAFE`, `REVIEW REQUIRED` or `BLOCK`, and every finding with its evidence and its fix. |
+| **Your own cluster** | Upload a snapshot to simulate placement on real capacity, or paste a Helm `values.yaml` for a values-only check. |
+| **Ready for review** | Export JSON, SARIF or Markdown for the pull request, and see whether your gate would fail. |
+| **Yours to run** | Token sign-in, no external assets, nothing leaves the instance. |
+
+<br>
 
 ---
 
@@ -74,14 +120,6 @@ A valid manifest can still fail in production because of node capacity, existing
 | Reviewers want proof, not a vibe | **Evidence and remediation with every finding**, a 0-100 score, and text, JSON, HTML, Markdown or SARIF reports |
 
 ![Capabilities at a glance: Render, Simulate, Evaluate, Ship](docs/ux/readme-capabilities.jpg)
-
----
-
-## See it live
-
-![KubeFlight dashboard: paste a manifest, get a safety score with review required, findings, scheduling, change impact and economics](docs/dashboard.png)
-
-*The embedded dashboard (`kubeflight serve`): the demo preflight scores 80/100, review required, with every finding explained. This screenshot predates the 0.3.0 redesign.* A sample rendered report: [docs/demo-report.html](docs/demo-report.html).
 
 ---
 
@@ -311,16 +349,13 @@ KubeFlight is source-available under the **[Zyvor Production Licence v2.0](LICEN
 
 </div>
 
-## Gateway API (optional, Setura)
+## Gateway API (Setura)
 
-As an alternative to the Ingress, the chart can expose the service through a Gateway API
-`Gateway` and `HTTPRoute` served by [Setura](https://github.com/zyvorai/zyvor-setura-gateway).
-Install the controller once per cluster, then switch the chart over:
+On a cluster with the [Setura](https://github.com/zyvorai/zyvor-setura-gateway) controller, the chart publishes the console through a Gateway and one HTTPRoute by itself: `gateway.enabled` defaults to `auto` and renders them when the `setura` GatewayClass exists. `scripts/install.sh --install-setura` installs the controller first.
 
 ```sh
-setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 --namespace setura-system | kubectl apply -f -
-helm upgrade --install RELEASE CHART_PATH --set gateway.enabled=true --set ingress.enabled=false
+helm upgrade --install kubeflight charts/kubeflight --namespace kubeflight --create-namespace   # auto
+helm upgrade --install kubeflight charts/kubeflight --set gateway.enabled=false --set ingress.enabled=true   # Ingress instead
 ```
 
-Hosts and paths come from the `ingress` values. Set `gateway.tls.enabled=true` and
-`gateway.tls.secretName` to add an HTTPS listener. `gateway.enabled` defaults to `false`.
+Set `gateway.hostnames` to route by Host header (empty matches the gateway address), and `gateway.tls.enabled` with `gateway.tls.secretName` to add an HTTPS listener. Use the Gateway or the Ingress, not both.
