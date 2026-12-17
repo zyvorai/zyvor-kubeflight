@@ -27,7 +27,7 @@ documented asset/trust model.
 
 ## Production readiness
 
-**Is this production-ready?** Current version is 0.3.0. The README's own
+**Is this production-ready?** Current version is 0.3.1. The README's own
 caveat: "KubeFlight is a **preflight simulator**, not a byte-for-byte
 implementation of kube-scheduler plugins, admission webhooks, CNI
 dataplanes, or production traffic. Unknown facts are reported

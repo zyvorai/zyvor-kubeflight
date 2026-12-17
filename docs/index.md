@@ -8,13 +8,13 @@ hero:
     - {label: "View on GitHub", href: "https://github.com/zyvorai/zyvor-kubeflight", variant: secondary}
   swatches:
     - {label: "Zyvor Production Licence"}
-    - {label: "v0.3.0"}
+    - {label: "v0.3.1"}
     - {label: "Deterministic — no LLM"}
   highlights:
     - {value: "5", label: "severities — critical, high, medium, low, info", footnote: "1"}
     - {value: "5", label: "report formats — text, JSON, HTML, Markdown, SARIF", footnote: "2"}
     - {value: "0", label: "LLM calls used to decide whether a deployment is safe", footnote: "3"}
-    - {value: "0.3.0", label: "current release version", footnote: "4"}
+    - {value: "0.3.1", label: "current release version", footnote: "4"}
     - {value: "6", label: "read-only resource kinds granted in live-cluster mode", footnote: "5"}
   hub_bands:
     - {icon: "💬", title: "FAQ", description: "Licensing, support, and production-readiness questions.", href: "FAQ.md"}

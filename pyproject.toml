@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kubeflight"
-version = "0.3.0"
+version = "0.3.1"
 description = "Know what will break before you deploy to Kubernetes."
 readme = "README.md"
 requires-python = ">=3.11"
