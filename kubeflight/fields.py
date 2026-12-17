@@ -134,10 +134,17 @@ def _walk(t: Any, v: Any, path: str, out: list[tuple[str, str, str]], budget: li
         want = "str" if t == "strmap" else "qty"
         for k, sub in v.items():
             if sub is not None and not _ok(want, sub):
-                out.append(("type", f"{path}.{k}", f"expected {_NAMES[want]}, got {_tname(sub)} ({sub!r}); quote the value"))
+                out.append(("type", f"{path}.{k}", f"expected {_NAMES[want]}, got {_tname(sub)} ({_short(sub)}); quote the value"))
     elif not _ok(t, v):
         hint = "; quote the value" if t == "str" and isinstance(v, (int, float, bool)) else ""
-        out.append(("type", path, f"expected {_NAMES[t]}, got {_tname(v)} ({v!r}){hint}"))
+        out.append(("type", path, f"expected {_NAMES[t]}, got {_tname(v)} ({_short(v)}){hint}"))
+
+def _short(v: Any) -> str:
+    """repr() that cannot blow the stack on a hostile, deeply nested value (Python 3.11 raises RecursionError)."""
+    if isinstance(v, (dict, list, tuple)):
+        return f"{type(v).__name__} of {len(v)}"
+    r = repr(v)
+    return r if len(r) <= 80 else r[:77] + "..."
 
 def field_findings(resources: list[dict[str, Any]]) -> list[Finding]:
     out: list[Finding] = []
