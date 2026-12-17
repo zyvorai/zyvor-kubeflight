@@ -4,7 +4,8 @@
 
 ### Added (redesigned console, one-command install)
 - New dark-default console with its own logo (served at `/favicon.svg`), an animated hero, a token login screen, a results dashboard (score ring, severity bar and filters), Rules and Profiles pages, run history with compare, and JSON, SARIF and print/PDF export. No external assets; light theme toggle.
-- `GET /api/auth/status` and `POST /api/auth/check` drive the login screen.
+- `GET /api/auth/status` (now also `live_cluster`) and `POST /api/auth/check` drive the login screen, which shows the `kubectl` command that reads the token.
+- Console: a Helm values mode (`/api/values`), upload of your own cluster snapshot for placement simulation, an optional live-cluster switch when the operator enabled it, Advanced options (custom rules, allowed registries, field check), a fail-on gate verdict like the CI gate, Copy Markdown, and a Ctrl/Cmd+Enter shortcut.
 - `scripts/install.sh`: one command installs the chart, uses the Setura Gateway API controller when present (`--install-setura` installs it), and prints the URL.
 - Helm: `auth.enabled` (default on) generates a sign-in token Secret that survives upgrades; `gateway.enabled: auto` renders the Gateway and HTTPRoute when the GatewayClass exists; `gateway.hostnames` is optional (empty matches any host); `NOTES.txt` prints the URL and the token command.
 

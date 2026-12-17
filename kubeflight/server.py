@@ -99,7 +99,9 @@ def favicon():return Response((WEB/"kubeflight-mark.svg").read_text(encoding="ut
 @app.get("/api/healthz")
 def healthz():return {"status":"ok","version":__version__}
 @app.get("/api/auth/status")
-def auth_status():return {"auth_required":bool(os.getenv("KUBEFLIGHT_API_TOKEN",""))}
+def auth_status():
+    token=bool(os.getenv("KUBEFLIGHT_API_TOKEN",""))
+    return {"auth_required":token,"live_cluster":token and os.getenv("KUBEFLIGHT_LIVE_CLUSTER","false").lower() in {"1","true","yes"}}
 @app.post("/api/auth/check",status_code=204)
 def auth_check(request:Request):
     if not _auth_ok(request):raise HTTPException(401,"invalid bearer token")
