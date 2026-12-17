@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-17
+
+### Fixed
+- **Standalone binaries.** The 0.3.0 binaries did not work: the macOS build crashed on start (`attempted relative import with no known parent package`), the Linux build crashed on a test host, and the Linux and macOS files shared the name `kubeflight`, so the release carried only one of them. Binaries are now built from an absolute-import entry point with the package data and uvicorn's modules collected, are named `kubeflight-linux-x86_64`, `kubeflight-macos-arm64` and `kubeflight-windows-x86_64.exe`, and each one is started and probed (`--version`, `/api/healthz`, the console page) by the release job before it is uploaded. CI builds and probes the Linux binary on every pull request.
+- Helm: `gateway.enabled: auto` no longer fails `helm install` on a cluster without the Gateway API CRDs.
+- Releases no longer carry the stray `.dockerbuild` file and the duplicate SPDX file.
+
 ## 0.3.0 — 2026-12-17
 
 ### Added (redesigned console, one-command install)
