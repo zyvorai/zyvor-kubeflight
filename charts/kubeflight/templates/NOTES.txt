@@ -1,0 +1,16 @@
+KubeFlight is installed.
+{{- if include "kubeflight.gatewayEnabled" . }}
+
+Open it on the Setura gateway address:
+  kubectl -n {{ .Release.Namespace }} get gateway {{ include "kubeflight.fullname" . }} -o jsonpath='http://{.status.addresses[0].value}{"\n"}'
+{{- else }}
+
+No Gateway API controller was found, so open it with a port-forward:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "kubeflight.fullname" . }} 8080:{{ .Values.service.port }}
+  then http://localhost:8080
+{{- end }}
+{{- if or .Values.auth.enabled .Values.liveCluster.enabled }}
+
+Sign-in token:
+  kubectl -n {{ .Release.Namespace }} get secret {{ if .Values.liveCluster.enabled }}{{ .Values.liveCluster.existingSecret }}{{ else }}{{ include "kubeflight.authSecret" . }}{{ end }} -o jsonpath='{.data.{{ if .Values.liveCluster.enabled }}{{ .Values.liveCluster.secretKey }}{{ else }}{{ .Values.auth.secretKey }}{{ end }}}' | base64 -d; echo
+{{- end }}

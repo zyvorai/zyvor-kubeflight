@@ -31,6 +31,9 @@ spec:
         {{- end }}
         - name: KUBEFLIGHT_API_TOKEN
           valueFrom: {secretKeyRef: {name: {{ .Values.liveCluster.existingSecret | quote }}, key: {{ .Values.liveCluster.secretKey | quote }}}}
+        {{- else if .Values.auth.enabled }}
+        - name: KUBEFLIGHT_API_TOKEN
+          valueFrom: {secretKeyRef: {name: {{ include "kubeflight.authSecret" . | quote }}, key: {{ .Values.auth.secretKey | quote }}}}
         {{- end }}
         - {name: KUBEFLIGHT_COST_CPU_MONTH, value: {{ .Values.costModel.cpuMonth | quote }}}
         - {name: KUBEFLIGHT_COST_GIB_MONTH, value: {{ .Values.costModel.gibMonth | quote }}}

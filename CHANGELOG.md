@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added (redesigned console, one-command install)
+- New dark-default console with its own logo (served at `/favicon.svg`), an animated hero, a token login screen, a results dashboard (score ring, severity bar and filters), Rules and Profiles pages, run history with compare, and JSON, SARIF and print/PDF export. No external assets; light theme toggle.
+- `GET /api/auth/status` (now also `live_cluster`) and `POST /api/auth/check` drive the login screen, which shows the `kubectl` command that reads the token.
+- Console: a Helm values mode (`/api/values`), upload of your own cluster snapshot for placement simulation, an optional live-cluster switch when the operator enabled it, Advanced options (custom rules, allowed registries, field check), a fail-on gate verdict like the CI gate, Copy Markdown, and a Ctrl/Cmd+Enter shortcut.
+- `scripts/install.sh`: one command installs the chart, uses the Setura Gateway API controller when present (`--install-setura` installs it), and prints the URL.
+- Helm: `auth.enabled` (default on) generates a sign-in token Secret that survives upgrades; `gateway.enabled: auto` renders the Gateway and HTTPRoute when the GatewayClass exists; `gateway.hostnames` is optional (empty matches any host); `NOTES.txt` prints the URL and the token command.
+
+### Changed
+- **Breaking for Helm installs:** the chart now requires the generated token by default. Set `auth.enabled=false` to keep the old open, port-forwarded behaviour. `gateway.enabled` default is `auto` (was `false`); the HTTPRoute is now one route named after the release, and `ingress.hosts` no longer feed it.
+
 ### Added (supply chain, profiles, CI, values)
 - Image hygiene without a registry: `KF-IMG-001` (no digest), `KF-IMG-002` (moving tag), `KF-IMG-003` (registry outside the allow-list), `KF-IMG-004` (malformed reference). `--image-policy FILE` / `--allow-registry` (and `image_policy`, `allow_registries` in the API).
 - Offline SBOM and advisory matching: `--sbom FILE[=IMAGE]` (CycloneDX JSON, SPDX 2.x JSON) with `--advisories FILE` (simple format or OSV subset with `version`/`expires`). `KF-VUL-001` (known-vulnerable component, severity from the advisory with a stated source, CVSS v3 computed locally), `KF-VUL-002` (stale data), `KF-VUL-003` (no version/expiry), `KF-VUL-004`..`006` (coverage and truncation). Explicitly not a scanner; limitations are added to every report. See `docs/SUPPLY_CHAIN.md`, `examples/supply/`.

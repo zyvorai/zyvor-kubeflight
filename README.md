@@ -99,6 +99,15 @@ KubeFlight is a deterministic preflight pipeline ([docs/ARCHITECTURE.md](docs/AR
 
 ## Quickstart
 
+### One command on a cluster
+
+```bash
+./scripts/install.sh --print-token     # add --install-setura on a cluster with no Gateway API controller
+```
+
+It installs the chart, generates the sign-in token (kept across upgrades), uses the Setura gateway when the cluster
+has one and falls back to a port-forward otherwise, then prints the URL. Open it, paste the token, and run the demo.
+
 Requires **Python 3.11+**.
 
 ```bash
@@ -148,7 +157,7 @@ kubectl apply -k deploy/kubernetes
 kubectl -n kubeflight rollout status deployment/kubeflight
 ```
 
-Helm: `helm upgrade --install kubeflight charts/kubeflight --namespace kubeflight --create-namespace`. Docker: `docker run --rm -p 8080:8080 --read-only --cap-drop ALL kubeflight:local`. Both default to the same no-token, no-cluster-wide-RBAC posture; exposure and Pod Security details are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+Helm: `./scripts/install.sh` (or `helm upgrade --install kubeflight charts/kubeflight --namespace kubeflight --create-namespace`) generates a sign-in token, keeps it across upgrades, and fronts the app with the Setura Gateway API controller when the cluster has one. Docker: `docker run --rm -p 8080:8080 --read-only --cap-drop ALL kubeflight:local` runs with no token. Neither grants cluster-wide RBAC; exposure and Pod Security details are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ### Opt-in live-cluster snapshot mode
 
