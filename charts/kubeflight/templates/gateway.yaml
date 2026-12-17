@@ -1,4 +1,4 @@
-{{- if .Values.gateway.enabled }}
+{{- if include "kubeflight.gatewayEnabled" . }}
 # Optional Gateway API front door served by Setura (https://github.com/zyvorai/zyvor-setura-gateway).
 # Install the controller once per cluster:
 #   setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0 --namespace setura-system | kubectl apply -f -
@@ -28,26 +28,26 @@ spec:
         namespaces:
           from: Same
 {{- end }}
-{{- range $i, $h := .Values.ingress.hosts }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: {{ include "kubeflight.fullname" $ }}-{{ $i }}
+  name: {{ include "kubeflight.fullname" . }}
 spec:
   parentRefs:
-    - name: {{ include "kubeflight.fullname" $ }}
+    - name: {{ include "kubeflight.fullname" . }}
+{{- with .Values.gateway.hostnames }}
   hostnames:
-    - {{ $h.host | quote }}
+{{- range . }}
+    - {{ . | quote }}
+{{- end }}
+{{- end }}
   rules:
-{{- range $h.paths }}
     - matches:
         - path:
-            type: {{ if eq .pathType "Exact" }}Exact{{ else }}PathPrefix{{ end }}
-            value: {{ .path }}
+            type: PathPrefix
+            value: /
       backendRefs:
-        - name: {{ include "kubeflight.fullname" $ }}
-          port: {{ $.Values.service.port }}
-{{- end }}
-{{- end }}
+        - name: {{ include "kubeflight.fullname" . }}
+          port: {{ .Values.service.port }}
 {{- end }}

@@ -12,6 +12,13 @@ resources:
 serviceAccount:
   create: true
   name: ""
+# Console login and bearer token for /api/check and /api/values. On by default: a token is generated at install,
+# kept across upgrades, and read with the command `helm install` prints. Bring your own with existingSecret, or
+# set enabled=false for a private, port-forwarded instance. liveCluster.existingSecret wins when live access is on.
+auth:
+  enabled: true
+  existingSecret: ""
+  secretKey: token
 liveCluster:
   enabled: false
   # Required when enabled. Prefer an existing Secret instead of storing a token in values.
@@ -50,8 +57,11 @@ ingress:
 # Gateway API front door served by Setura, an alternative to `ingress` (enable one, not both).
 # Needs the Setura controller: setura gateway install --image ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0
 gateway:
-  enabled: false
+  # "auto" renders the Gateway and HTTPRoute when the GatewayClass below exists in the cluster; true or false force it.
+  enabled: auto
   className: setura
+  # Empty matches any host (reach it on the gateway address). Set names to route by Host header.
+  hostnames: []
   httpPort: 80
   httpsPort: 443
   tls:
