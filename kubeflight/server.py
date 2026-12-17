@@ -94,6 +94,8 @@ def _with_diff(out,baseline_report):
 
 @app.get("/",response_class=HTMLResponse)
 def home():return (WEB/"index.html").read_text(encoding="utf-8")
+@app.get("/favicon.svg")
+def favicon():return Response((WEB/"kubeflight-mark.svg").read_text(encoding="utf-8"),media_type="image/svg+xml")
 @app.get("/api/healthz")
 def healthz():return {"status":"ok","version":__version__}
 @app.get("/api/auth/status")

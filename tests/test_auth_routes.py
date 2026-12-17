@@ -26,3 +26,10 @@ def test_ui_ships_the_login_and_no_external_assets():
     html = c.get("/").text
     assert "id=\"login\"" in html and "/api/auth/check" in html
     assert "http://" not in html.replace("http://www.w3.org", "") and "cdn" not in html.lower()
+
+
+def test_logo_is_served_and_the_page_uses_it():
+    r = c.get("/favicon.svg")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("image/svg+xml")
+    assert "<svg" in r.text
+    assert "kf-mark" in c.get("/").text
