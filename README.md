@@ -35,6 +35,8 @@ kubeflight check examples/demo/app.yaml \
   --fail-on never
 ```
 
+Prebuilt binaries (Linux x86_64, macOS arm64, Windows), a wheel and the chart are on the [releases page](https://github.com/zyvorai/zyvor-kubeflight/releases).
+
 On a cluster, `./scripts/install.sh --print-token` installs the chart, generates the sign-in token and prints the console address. All options: [Guide](docs/GUIDE.md#quickstart).
 
 ## What you get
