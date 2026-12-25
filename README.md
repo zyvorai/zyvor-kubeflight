@@ -10,6 +10,8 @@
 
 </div>
 
+**Break it in the simulator, not in production.**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/ux/console-dark.jpg">
   <img alt="The KubeFlight console: a safety score, findings with fixes, scheduling and cost." src="docs/ux/console-light.jpg">
@@ -41,14 +43,54 @@ On a cluster, `./scripts/install.sh --print-token` installs the chart, generates
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **A verdict** | A 0-100 score, `SAFE`, `REVIEW REQUIRED` or `BLOCK`, with evidence and a fix for every finding. |
-| **Placement simulation** | Every replica placed on real allocatable capacity minus existing Pods, with taints, affinity and topology spread. |
-| **Security, network and RBAC** | Restricted security checks, ingress and egress NetworkPolicy isolation and RBAC permission contracts. [Rules](docs/RULES.md) |
-| **Blast radius and cost** | Deletion-aware dependency graphs and a provider-neutral cost delta. |
-| **Your own rules** | Policy as YAML, and checks for APIs removed in a target Kubernetes version. [Custom rules](docs/CUSTOM_RULES.md) |
-| **CI reports** | Text, JSON, HTML, Markdown and SARIF, a GitHub Action and a fail-on gate. [CI](docs/CI_INTEGRATION.md) |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**A verdict**
+
+A 0-100 score, `SAFE`, `REVIEW REQUIRED` or `BLOCK`, with evidence and a fix for every finding.
+
+</td>
+<td width="33%" valign="top">
+
+**Placement simulation**
+
+Every replica placed on real allocatable capacity minus existing Pods, with taints, affinity and topology spread.
+
+</td>
+<td width="33%" valign="top">
+
+**Security, network and RBAC**
+
+Restricted security checks, ingress and egress NetworkPolicy isolation and RBAC permission contracts. [Rules](docs/RULES.md)
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Blast radius and cost**
+
+Deletion-aware dependency graphs and a provider-neutral cost delta.
+
+</td>
+<td width="33%" valign="top">
+
+**Your own rules**
+
+Policy as YAML, and checks for APIs removed in a target Kubernetes version. [Custom rules](docs/CUSTOM_RULES.md)
+
+</td>
+<td width="33%" valign="top">
+
+**CI reports**
+
+Text, JSON, HTML, Markdown and SARIF, a GitHub Action and a fail-on gate. [CI](docs/CI_INTEGRATION.md)
+
+</td>
+</tr>
+</table>
 
 A preflight simulator, not an admission controller: unknown facts are reported conservatively, and server dry-run remains authoritative when enabled.
 
