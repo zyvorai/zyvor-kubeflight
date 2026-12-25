@@ -27,7 +27,7 @@ Volume ladder on per-node list prices: 256-499 nodes -10%, 500-999 -15%, 1,000+ 
 
 Prices: INR incl. 18% GST in India; US dollars excl. tax elsewhere (VAT, GST or sales tax added where applicable). Pay online by UPI, card or netbanking where a buy page exists; international cards work (charged in rupees); or request a US-dollar invoice by bank transfer. Custom pricing: contact [sales@zyvor.dev](mailto:sales@zyvor.dev).
 
-Buy / get a quote: <https://zyvor.dev/buy>. A 30-day trial key is available for production licences; production use of the software is licensed separately under the Zyvor Production Licence v2.0 ([30-day PoC](https://zyvor.dev/poc)).
+Buy / get a quote: <https://zyvor.dev/buy>. A 30-day trial key is available for production licences; production use of the software is licensed separately under the Zyvor Production Licence v2.0.
 
 ## Terms
 

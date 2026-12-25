@@ -9,7 +9,7 @@
 **Simulate placement, check security, estimate cost and see the blast radius of a Kubernetes change, in one preflight.**<br>
 Deterministic. Local-first. No LLM decides whether your deploy is safe.
 
-[Get started](#take-off-in-one-command) &nbsp;&nbsp;·&nbsp;&nbsp; [Documentation](https://zyvorai.github.io/zyvor-kubeflight/) &nbsp;&nbsp;·&nbsp;&nbsp; [Book a demo](https://zyvor.dev/schedule?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_hero)
+[Get started](#take-off-in-one-command) &nbsp;&nbsp;·&nbsp;&nbsp; [Documentation](https://zyvorai.github.io/zyvor-kubeflight/)
 
 [![CI](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/zyvor-kubeflight/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-0.3.1-informational)](CHANGELOG.md)
@@ -343,8 +343,6 @@ KubeFlight is source-available under the **[Zyvor Production Licence v2.0](LICEN
 
 ### Make every deploy a preflight
 
-[![Book a demo](https://img.shields.io/badge/Book_a_demo-0071e3?style=for-the-badge)](https://zyvor.dev/schedule?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_footer)
-[![30-day PoC](https://img.shields.io/badge/Start_a_30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_footer)
 [![Pricing](https://img.shields.io/badge/Pricing-1d1d1f?style=for-the-badge)](https://zyvor.dev/pricing?utm_source=github&utm_medium=kubeflight&utm_campaign=readme_footer)
 [![Contact sales](https://img.shields.io/badge/Contact_sales-30d158?style=for-the-badge)](mailto:sales@zyvor.dev?subject=KubeFlight)
 [![Star on GitHub](https://img.shields.io/github/stars/zyvorai/zyvor-kubeflight?style=for-the-badge&logo=github&label=Star&color=2997ff)](https://github.com/zyvorai/zyvor-kubeflight)
