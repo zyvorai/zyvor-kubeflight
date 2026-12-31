@@ -9,7 +9,7 @@
 set -euo pipefail
 
 NS=kubeflight; REL=kubeflight; HOSTNAME_=""; IMAGE=""; PULL=""; INSTALL_SETURA=0; PRINT_TOKEN=0; NO_GATEWAY=0
-SETURA_IMAGE="${SETURA_IMAGE:-ghcr.io/zyvorai/zyvor-setura-gateway:0.7.0}"
+SETURA_IMAGE="${SETURA_IMAGE:-ghcr.io/zyvorai/zyvor-setura-gateway:0.10.0}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 usage() { sed -n '4,8p' "$0" | sed 's/^# \{0,1\}//'; cat <<'U'
