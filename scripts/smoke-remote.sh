@@ -71,14 +71,24 @@ code="$(curl -sS -o "${TMPDIR_SMOKE}/kubeflight-smoke-demo.json" -w '%{http_code
 grep -q 'manifests\|baseline\|snapshot' "${TMPDIR_SMOKE}/kubeflight-smoke-demo.json" || fail "demo payload unexpected"
 pass "demo"
 
-python3 - <<PY
-import json, urllib.request, sys
+# /api/check needs the token when the server has one.
+if curl -sS "${BASE}/api/auth/status" | grep -q '"auth_required":true' && [ -z "${KUBEFLIGHT_API_TOKEN:-}" ]; then
+  echo "  - check skipped: set KUBEFLIGHT_API_TOKEN to test /api/check"
+  echo "  ✨ smoke OK"
+  exit 0
+fi
+
+KUBEFLIGHT_API_TOKEN="${KUBEFLIGHT_API_TOKEN:-}" python3 - <<PY
+import json, os, urllib.request, sys
 base = "${BASE}"
+headers = {"Content-Type": "application/json"}
+if os.environ.get("KUBEFLIGHT_API_TOKEN"):
+    headers["Authorization"] = "Bearer " + os.environ["KUBEFLIGHT_API_TOKEN"]
 demo = json.load(urllib.request.urlopen(base + "/api/demo"))
 req = urllib.request.Request(
     base + "/api/check",
     data=json.dumps(demo).encode(),
-    headers={"Content-Type": "application/json"},
+    headers=headers,
     method="POST",
 )
 r = json.load(urllib.request.urlopen(req))
