@@ -1,4 +1,4 @@
-# Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+# Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 """Glue for the optional-input checks: API removal table, field validation, custom rules, image hygiene, SBOM/advisories."""
 from __future__ import annotations

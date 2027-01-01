@@ -1,4 +1,4 @@
-# Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+# Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 """Image reference parsing and registry-free hygiene checks (digest pinning, mutable tags, registry allow-list)."""
 from __future__ import annotations
