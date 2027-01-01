@@ -34,6 +34,10 @@
 # Environment variables:
 #   DEPLOY_HOST, DEPLOY_USER, DEPLOY_PASS   — same as the positional args
 #   KUBEFLIGHT_PORT                          — listen/health-check port
+#   KUBEFLIGHT_API_TOKEN                     — API bearer token. Unset: the installed one is kept,
+#                                              and one is generated on the host if there is none.
+#
+# Other lines already in /etc/kubeflight/kubeflight.env are kept on redeploy.
 
 set -euo pipefail
 
@@ -74,7 +78,7 @@ while [ $# -gt 0 ]; do
         --skip-smoke) SKIP_SMOKE=true; shift ;;
         --verbose)    VERBOSE=true; shift ;;
         --help|-h)
-            sed -n '2,45p' "$0" | sed 's/^# \{0,1\}//'
+            sed -n '2,50p' "$0" | sed 's/^# \{0,1\}//'
             exit 0
             ;;
         --)
@@ -177,7 +181,7 @@ if $DRY_RUN; then
     deploy_ui_banner "${DEPLOY_UI_ICON_MAGIC} Dry run" "no changes will be made"
     deploy_ui_kv "🎯" "Target" "${USER}@${HOST}"
     deploy_ui_kv "📦" "Install root" "$REMOTE_ROOT"
-    deploy_ui_kv "📄" "Env file" "$REMOTE_ENV (refreshed each deploy)"
+    deploy_ui_kv "📄" "Env file" "$REMOTE_ENV (updated, existing settings kept)"
     deploy_ui_kv "⚙️" "Unit" "$REMOTE_UNIT"
     echo ""
     deploy_ui_note "Would: detect Python → ship source → venv + pip install → enable/start → smoke-remote.sh"
@@ -235,10 +239,15 @@ step "Installing kubeflight on ${HOST}"
 _scp "$BUILD_DIR/kubeflight.tgz" "${USER}@${HOST}:/tmp/kubeflight.tgz"
 _scp "$REPO_DIR/systemd/kubeflight.service" "${USER}@${HOST}:/tmp/kubeflight.service.new"
 
-cat > "$BUILD_DIR/kubeflight.env" <<ENVEOF
-KUBEFLIGHT_PORT=${KUBEFLIGHT_PORT}
-ENVEOF
+(
+    umask 077
+    printf 'KUBEFLIGHT_PORT=%s\n' "$KUBEFLIGHT_PORT" > "$BUILD_DIR/kubeflight.env"
+    if [ -n "${KUBEFLIGHT_API_TOKEN:-}" ]; then
+        printf 'KUBEFLIGHT_API_TOKEN=%s\n' "$KUBEFLIGHT_API_TOKEN" >> "$BUILD_DIR/kubeflight.env"
+    fi
+)
 _scp "$BUILD_DIR/kubeflight.env" "${USER}@${HOST}:/tmp/kubeflight.env.new"
+_scp "$SCRIPT_DIR/lib/merge-env.sh" "${USER}@${HOST}:/tmp/kubeflight-merge-env.sh"
 
 _ssh "
     set -euo pipefail
@@ -252,7 +261,9 @@ _ssh "
     $SUDO $REMOTE_ROOT/.venv/bin/pip install -q --upgrade pip
     $SUDO $REMOTE_ROOT/.venv/bin/pip install -q -e $REMOTE_ROOT
     $SUDO chown -R kubeflight:kubeflight $REMOTE_ROOT
-    $SUDO install -m 640 /tmp/kubeflight.env.new $REMOTE_ENV
+    $SUDO sh /tmp/kubeflight-merge-env.sh $REMOTE_ENV /tmp/kubeflight.env.new /tmp/kubeflight.env.merged
+    $SUDO install -m 640 /tmp/kubeflight.env.merged $REMOTE_ENV
+    $SUDO rm -f /tmp/kubeflight.env.merged /tmp/kubeflight-merge-env.sh
     $SUDO chown root:kubeflight $REMOTE_ENV 2>/dev/null || $SUDO chown root:root $REMOTE_ENV
     rm -f /tmp/kubeflight.env.new
     $SUDO install -m 644 /tmp/kubeflight.service.new $REMOTE_UNIT
@@ -299,11 +310,13 @@ deploy_ui_checklist "service" "$(_ssh_batch "$SUDO systemctl is-active kubefligh
 deploy_ui_checklist "health"  "$(_ssh_batch "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:${KUBEFLIGHT_PORT}/api/healthz" | tr -d '\r')"
 
 kubeflight_print_success "$HOST" 0
+info "API token: ssh ${USER}@${HOST} ${SUDO} sed -n 's/^KUBEFLIGHT_API_TOKEN=//p' ${REMOTE_ENV}"
 
 # ── Step 6: smoke from the workstation against the remote URL ──
 if $SKIP_SMOKE; then
     info "Skipped smoke-remote.sh (--skip-smoke)"
 else
     step "Running scripts/smoke-remote.sh against ${BASE_URL}"
-    ( cd "$REPO_DIR" && KUBEFLIGHT_URL="$BASE_URL" ./scripts/smoke-remote.sh )
+    SMOKE_TOKEN="${KUBEFLIGHT_API_TOKEN:-$(_ssh_batch "$SUDO sed -n 's/^KUBEFLIGHT_API_TOKEN=//p' $REMOTE_ENV 2>/dev/null" | tr -d '\r' || true)}"
+    ( cd "$REPO_DIR" && KUBEFLIGHT_URL="$BASE_URL" KUBEFLIGHT_API_TOKEN="$SMOKE_TOKEN" ./scripts/smoke-remote.sh )
 fi
