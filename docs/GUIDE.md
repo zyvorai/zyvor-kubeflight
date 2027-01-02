@@ -50,7 +50,7 @@ A console that is dark by default, light when you ask, and never calls out to an
 
 ## What's new
 
-Version 0.3.1 ([CHANGELOG.md](https://github.com/zyvorai/zyvor-kubeflight/blob/main/CHANGELOG.md)): a redesigned console and a one-command install.
+Version 0.3.2 ([CHANGELOG.md](https://github.com/zyvorai/zyvor-kubeflight/blob/main/CHANGELOG.md)): a redesigned console and a one-command install.
 
 - **Redesigned console**: dark by default (light toggle), its own logo, no external assets, a token login screen that shows how to read the token, a results dashboard (score ring, severity bar, filters), Rules and Profiles pages, run history with compare, and JSON / SARIF / Markdown / print export.
 - **More in the console**: a **Helm values** mode, upload of **your own cluster snapshot** for placement simulation, **Advanced** options (custom rules, allowed registries, field check), a **fail-on gate** verdict like the CI gate, and Ctrl/Cmd+Enter to run.
