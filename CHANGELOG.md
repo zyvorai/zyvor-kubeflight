@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2 — 2027-01-02
+
+### Security
+- **Upgrade note:** remote installs now require an API token. `scripts/deploy-remote.sh` generates one when there is none and keeps your existing env file instead of rewriting it.
+
+### Changed
+- Setura Gateway pins point at 0.10.0; Python dependencies updated.
+
 ## 0.3.1 — 2026-12-17
 
 ### Fixed
